@@ -53,12 +53,12 @@ development password `platypus-dev`.
 Platypus is available as a container image, Helm chart, or release archive.
 Pin a release version for production; `latest` is a moving build of `main`.
 
-- **Container:** `ghcr.io/fliphess/platypus:<version>`, for Linux on amd64
+- **Container:** `ghcr.io/flapperdeflipper/platypus:<version>`, for Linux on amd64
   and arm64.
 - **Helm chart:** install from the OCI registry with your deployment values:
 
   ```sh
-  helm install platypus oci://ghcr.io/fliphess/charts/platypus --version <version> -f my-values.yaml
+  helm install platypus oci://ghcr.io/flapperdeflipper/charts/platypus --version <version> -f my-values.yaml
   ```
 
 - **Binary:** release archives are named

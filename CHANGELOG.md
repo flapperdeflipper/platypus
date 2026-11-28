@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Moved
+
+- The repository moved to `flapperdeflipper/platypus`. Images and the Helm
+  chart are now published as `ghcr.io/flapperdeflipper/platypus` and
+  `oci://ghcr.io/flapperdeflipper/charts/platypus`. The old
+  `ghcr.io/fliphess/...` packages keep 0.1.0 and 0.1.1 but get no new
+  versions, and their `latest` no longer moves: point `image.repository` and
+  your chart source at the new paths.
+
 ## 0.1.1 — 2026-10-26
 
 Hardening and polish after the first release.
