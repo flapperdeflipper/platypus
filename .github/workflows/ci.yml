@@ -1,11 +1,14 @@
 name: CI
 
+# Every PR and every push to main. On main, the last jobs publish the moving
+# "latest" builds once every check passed: the container image and the Helm
+# chart. Fixed versions come from release.yml, on a tag.
 on:
   push:
     branches: [main]
   pull_request:
 
-# Read-only by default; no job needs more.
+# Read-only by default; the publish jobs add packages: write for themselves.
 permissions:
   contents: read
 
@@ -37,6 +40,8 @@ jobs:
       PLATYPUS_TEST_AWS_ENDPOINT: http://localhost:4566
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
@@ -50,6 +55,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
@@ -72,6 +79,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
       - name: Lint and validate every example
         run: make helm-lint
@@ -82,6 +91,8 @@ jobs:
     needs: [test]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: A fresh stack reaches the bootstrap page, with migrations and roles as in production
         run: make smoke
 
@@ -91,5 +102,83 @@ jobs:
     needs: [test]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Browser tests against a fresh docker-compose stack
         run: ./e2e/run.sh
+
+  # zizmor: static analysis of these workflows (.github/zizmor.yml).
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Findings go to the job log and to annotations, not to code scanning.
+          advanced-security: false
+          annotations: true
+
+  # The moving "latest" builds, on main only and after every check passed.
+  publish-image:
+    name: Publish image (latest)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, lint, chart, smoke, e2e, zizmor]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Version stamp
+        id: v
+        run: echo "version=dev.$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/flapperdeflipper/platypus:latest
+          build-args: VERSION=${{ steps.v.outputs.version }}
+          provenance: true
+          sbom: true
+
+  publish-chart:
+    name: Publish chart (latest)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, lint, chart, smoke, e2e, zizmor]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Package and push
+        run: |
+          version="$(sed -n 's/^version: //p' charts/platypus/Chart.yaml)"
+          dev="${version}-dev.$(git rev-parse --short HEAD)"
+          helm package charts/platypus --version "$dev" --app-version latest --destination .
+          helm push "platypus-${dev}.tgz" oci://ghcr.io/flapperdeflipper/charts
+          docker buildx imagetools create \
+            -t ghcr.io/flapperdeflipper/charts/platypus:latest \
+            ghcr.io/flapperdeflipper/charts/platypus:"$dev"

@@ -4,9 +4,9 @@ description: A web UI to manage AWS SSM parameters and Secrets Manager secrets w
 type: application
 version: 0.1.1
 appVersion: "0.1.1"
-home: https://github.com/fliphess/platypus
+home: https://github.com/flapperdeflipper/platypus
 sources:
-  - https://github.com/fliphess/platypus
+  - https://github.com/flapperdeflipper/platypus
 keywords:
   - aws
   - ssm

@@ -5,7 +5,7 @@
 # through the Service.
 
 image:
-  repository: ghcr.io/fliphess/platypus
+  repository: ghcr.io/flapperdeflipper/platypus
   # Defaults to the chart's appVersion.
   tag: ""
   # Pin the image by digest instead of tag (recommended for production):
