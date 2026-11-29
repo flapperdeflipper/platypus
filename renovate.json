@@ -3,22 +3,11 @@
   "extends": [
     "local>flapperdeflipper/renovate:default.json5"
   ],
-  "description": "Weekly, like the Dependabot setup this replaces: Go modules, GitHub Actions (pinned by SHA), the Dockerfile and compose images",
+  "description": "Weekly: Go modules (go mod tidy after), GitHub Actions (pinned by SHA), the Dockerfile and compose images; grouping and automerge come from the shared preset",
   "schedule": [
     "before 6am on monday"
   ],
-  "automerge": false,
   "postUpdateOptions": [
     "gomodTidy"
-  ],
-  "packageRules": [
-    {
-      "description": "No automerge: a merge to main publishes the latest image and chart",
-      "matchManagers": [
-        "gomod"
-      ],
-      "groupName": "go modules",
-      "groupSlug": "go"
-    }
   ]
 }
