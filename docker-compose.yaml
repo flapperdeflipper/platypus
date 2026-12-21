@@ -62,7 +62,7 @@ services:
       retries: 30
 
   flyway:
-    image: flyway/flyway:11
+    image: flyway/flyway:12
     command: migrate
     environment:
       FLYWAY_URL: jdbc:postgresql://postgres:5432/platypus
