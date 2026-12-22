@@ -36,7 +36,7 @@ LIMIT @max_rows;
 SELECT sqlc.embed(u), counts.policies -- noqa: RF02
 FROM users u
 CROSS JOIN LATERAL (
-    SELECT count(*) AS policies FROM (
+    SELECT count(*) AS policies FROM ( -- noqa: RF04
         SELECT up.policy_id FROM user_policies up WHERE up.user_id = u.id
         UNION
         SELECT tp.policy_id FROM team_members tm INNER JOIN team_policies tp ON tm.team_id = tp.team_id
@@ -54,7 +54,7 @@ LIMIT @max_rows::int OFFSET @skip::int;
 -- name: CountUsersWithAccess :one
 SELECT count(*) FROM users u
 CROSS JOIN LATERAL (
-    SELECT count(*) AS policies FROM (
+    SELECT count(*) AS policies FROM ( -- noqa: RF04
         SELECT up.policy_id FROM user_policies up WHERE up.user_id = u.id
         UNION
         SELECT tp.policy_id FROM team_members tm INNER JOIN team_policies tp ON tm.team_id = tp.team_id
