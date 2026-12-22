@@ -30,7 +30,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
       ministack:
-        image: ministackorg/ministack:1.6.2
+        image: ministackorg/ministack:1.6.3
         env:
           SERVICES: ssm,secretsmanager
           MINISTACK_REGION: eu-west-1

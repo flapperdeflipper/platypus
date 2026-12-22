@@ -11,7 +11,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 # renovate: datasource=docker depName=sqlfluff/sqlfluff
-sqlfluff_image="${SQLFLUFF_IMAGE:-sqlfluff/sqlfluff:3.4.0}"
+sqlfluff_image="${SQLFLUFF_IMAGE:-sqlfluff/sqlfluff:4.6.0}"
 
 tmp="$(mktemp -d)"
 # The sqlfluff image runs as a non-root user, while mktemp creates a 0700
@@ -37,5 +37,7 @@ for path in sorted(source.glob("*.sql")):
     (out / path.name).write_text(text)
 PY
 
-docker run --rm -v "$tmp":/queries -v "$PWD/.sqlfluff":/.sqlfluff -w /queries \
-  --entrypoint sqlfluff "$sqlfluff_image" lint --dialect postgres .
+# The config is passed explicitly: sqlfluff 4 no longer finds a .sqlfluff in a
+# parent directory of the queries, and silently lints with its defaults.
+docker run --rm -v "$tmp":/queries -v "$PWD/.sqlfluff":/config/.sqlfluff:ro -w /queries \
+  --entrypoint sqlfluff "$sqlfluff_image" lint --config /config/.sqlfluff --dialect postgres .
