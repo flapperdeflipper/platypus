@@ -32,6 +32,14 @@
       ],
       "groupName": "playwright",
       "automerge": false
+    },
+    {
+      "description": "sqlc writes internal/db, and make generate-check fails when an update changes what it writes. Renovate cannot run make generate (its runner has no Docker for the sqlc image), so sqlc gets its own PR that a person finishes with make generate; the other updates keep merging themselves",
+      "matchPackageNames": [
+        "sqlc/sqlc"
+      ],
+      "groupName": "sqlc",
+      "automerge": false
     }
   ]
 }

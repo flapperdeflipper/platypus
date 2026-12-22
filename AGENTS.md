@@ -33,7 +33,10 @@ Platypus loads all three from disk at startup; `PLATYPUS_DOCS_DIR`,
   message with the request id.
 - Database access goes through sqlc (`database/queries` -> `internal/db`); run
   `make generate` after changing queries or configuration variables, and
-  `make sqlfluff` to lint the queries themselves.
+  `make sqlfluff` to lint the queries themselves. A sqlc update (the
+  `SQLC_IMAGE` in the Makefile) needs `make generate` too: Renovate opens it
+  as its own PR, which fails `make generate-check` until the regenerated code
+  is committed to it.
 - Migrations are Flyway files in `database/migrations/updates`, named
   `V<yyyymmdd>.<hhmm>__<description>.sql`. Keep them backwards compatible with
   the previous release: web pods of both versions run during a rollout.
