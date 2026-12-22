@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-22
+
+The move to `flapperdeflipper`, and a build on Go 1.27.5 for the `net/http`
+vulnerabilities of Go 1.26.
 
 ### Moved
 
