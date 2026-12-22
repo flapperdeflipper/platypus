@@ -8,7 +8,12 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-playwright_image="mcr.microsoft.com/playwright:v1.56.0-noble"
+# Must match the playwright version in e2e/package.json: the npm package only
+# drives the browsers this image ships. Renovate updates both together.
+# renovate: datasource=docker depName=mcr.microsoft.com/playwright
+playwright_image="mcr.microsoft.com/playwright:v1.66.1-noble"
+# renovate: datasource=docker depName=amazon/aws-cli
+aws_cli_image="amazon/aws-cli:2.44.3"
 compose="docker compose -p platypus-e2e -f docker-compose.yaml -f e2e/compose.e2e.yaml"
 
 cleanup() { $compose --profile oidc down -v >/dev/null 2>&1 || true; }
@@ -26,7 +31,7 @@ $compose --profile oidc up -d --build --wait web worker dev-proxy dex web-oidc
 read_token() {
   docker run --rm --network platypus-e2e_default \
     -e AWS_ACCESS_KEY_ID=test -e AWS_SECRET_ACCESS_KEY=test -e AWS_REGION=eu-west-1 \
-    amazon/aws-cli:2.38.5 --endpoint-url http://ministack:4566 ssm get-parameter --with-decryption \
+    "$aws_cli_image" --endpoint-url http://ministack:4566 ssm get-parameter --with-decryption \
     --name /platypus/bootstrap-token --query Parameter.Value --output text 2>/dev/null || true
 }
 

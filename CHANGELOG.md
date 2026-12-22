@@ -11,6 +11,12 @@
   versions, and their `latest` no longer moves: point `image.repository` and
   your chart source at the new paths.
 
+### Security
+
+- Built with Go 1.27.5, and `golang.org/x/net` 0.65.0 and
+  `golang.org/x/crypto` 0.62.0: fixes the `net/http` vulnerabilities
+  govulncheck reported in the standard library of Go 1.26.11.
+
 ## 0.1.1 — 2026-10-26
 
 Hardening and polish after the first release.

@@ -10,6 +10,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+# renovate: datasource=docker depName=sqlfluff/sqlfluff
 sqlfluff_image="${SQLFLUFF_IMAGE:-sqlfluff/sqlfluff:3.4.0}"
 
 tmp="$(mktemp -d)"
