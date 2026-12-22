@@ -3,11 +3,37 @@
   "extends": [
     "local>flapperdeflipper/renovate:default.json5"
   ],
-  "description": "Weekly: Go modules (go mod tidy after), GitHub Actions (pinned by SHA), the Dockerfile and compose images; grouping and automerge come from the shared preset",
+  "description": "Weekly: Go modules (go mod tidy after), GitHub Actions (pinned by SHA), the Dockerfile and compose images, and the versions in the Makefile and scripts marked with a '# renovate:' comment; grouping and automerge come from the shared preset",
   "schedule": [
     "before 6am on monday"
   ],
   "postUpdateOptions": [
     "gomodTidy"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions pinned in the Makefile and shell scripts, marked by a '# renovate: datasource=... depName=... [versioning=...]' comment on the line above. The first pattern reads an image reference (name:tag), the second a bare 'VAR ?= version' Makefile line.",
+      "managerFilePatterns": [
+        "/^Makefile$/",
+        "/^scripts/[^/]+\\.sh$/",
+        "/^e2e/run\\.sh$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\n[^\\n]*?[\\s\"=-][^\\s\":=${}]+:(?<currentValue>[^\\s\"}]+)",
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\n[A-Z_]+ \\?= (?<currentValue>v?\\d\\S*)\\n"
+      ],
+      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}docker{{/if}}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The playwright npm package only drives the browsers its image ships: both versions must move in the same PR",
+      "matchPackageNames": [
+        "playwright",
+        "mcr.microsoft.com/playwright"
+      ],
+      "groupName": "playwright"
+    }
   ]
 }

@@ -1,9 +1,14 @@
 # Common tasks. Run `make help` for a list.
 
 # Tool versions, used here and in CI (which calls these targets).
+# The '# renovate:' comments let Renovate update these (customManagers in renovate.json).
+# renovate: datasource=docker depName=sqlc/sqlc
 SQLC_IMAGE ?= sqlc/sqlc:1.30.0
+# renovate: datasource=docker depName=ghcr.io/yannh/kubeconform
 KUBECONFORM_IMAGE ?= ghcr.io/yannh/kubeconform:v0.8.0
-AWS_CLI_IMAGE ?= amazon/aws-cli:2.38.5
+# renovate: datasource=docker depName=amazon/aws-cli
+AWS_CLI_IMAGE ?= amazon/aws-cli:2.44.3
+# renovate: datasource=go depName=golang.org/x/vuln versioning=semver
 GOVULNCHECK_VERSION ?= v1.9.0
 # The tests' backing services run in their own compose project, on their own
 # ports: a dev stack on the default ports stays untouched.
