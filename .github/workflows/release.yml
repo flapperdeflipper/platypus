@@ -205,7 +205,8 @@ jobs:
             echo "dry run: package built, nothing pushed"
             exit 0
           fi
-          helm push "platypus-${VERSION}.tgz" oci://ghcr.io/flapperdeflipper/charts
+          # Retries ghcr.io's read-after-write race on the tag (see the script)
+          scripts/helm-push.sh "platypus-${VERSION}.tgz" oci://ghcr.io/flapperdeflipper/charts
           docker buildx imagetools create \
             -t ghcr.io/flapperdeflipper/charts/platypus:latest \
             ghcr.io/flapperdeflipper/charts/platypus:"$VERSION"
