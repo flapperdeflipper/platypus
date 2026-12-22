@@ -47,6 +47,10 @@ Platypus loads all three from disk at startup; `PLATYPUS_DOCS_DIR`,
 - `make visual` compares four views at 1280 and 1024 against the baselines in
   `e2e/visual/`; `make visual-update` regenerates them. Times are normalised in
   the captures because they are the only content that changes between runs.
+  CI does not run it. A Playwright update brings a new Chromium that can draw
+  fonts differently: run `make visual` before merging one, and when only the
+  rendering moved, `make visual-update` and `make screenshots`. Renovate never
+  merges a Playwright update by itself for this reason.
 - `make screenshots` refreshes the documentation images in `docs/images/`.
 - Tests: `make test-deps && make test`. Database tests get a fresh database
   each (`dbtest.New`); AWS tests run against ministack.
