@@ -25,12 +25,13 @@
   ],
   "packageRules": [
     {
-      "description": "The playwright npm package only drives the browsers its image ships: both versions must move in the same PR",
+      "description": "The playwright npm package only drives the browsers its image ships: both versions must move in the same PR. Never automerge: a new Chromium can draw the pages differently, and CI does not run the visual comparison, so a person runs make visual (and make visual-update plus make screenshots when it fails) before merging",
       "matchPackageNames": [
         "playwright",
         "mcr.microsoft.com/playwright"
       ],
-      "groupName": "playwright"
+      "groupName": "playwright",
+      "automerge": false
     }
   ]
 }
