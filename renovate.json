@@ -3,10 +3,7 @@
   "extends": [
     "local>flapperdeflipper/renovate:default.json5"
   ],
-  "description": "Weekly: Go modules (go mod tidy after), GitHub Actions (pinned by SHA), the Dockerfile and compose images, and the versions in the Makefile and scripts marked with a '# renovate:' comment; grouping and automerge come from the shared preset",
-  "schedule": [
-    "before 6am on monday"
-  ],
+  "description": "Go modules (go mod tidy after), GitHub Actions (pinned by SHA), the Dockerfile and compose images, and the versions in the Makefile and scripts marked with a '# renovate:' comment; schedule, grouping and automerge come from the shared preset",
   "postUpdateOptions": [
     "gomodTidy"
   ],
