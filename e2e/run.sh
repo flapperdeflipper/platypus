@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 # renovate: datasource=docker depName=mcr.microsoft.com/playwright
 playwright_image="mcr.microsoft.com/playwright:v1.66.1-noble"
 # renovate: datasource=docker depName=amazon/aws-cli
-aws_cli_image="amazon/aws-cli:2.44.6"
+aws_cli_image="amazon/aws-cli:2.44.7"
 compose="docker compose -p platypus-e2e -f docker-compose.yaml -f e2e/compose.e2e.yaml"
 
 cleanup() { $compose --profile oidc down -v >/dev/null 2>&1 || true; }

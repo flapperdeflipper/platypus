@@ -7,7 +7,7 @@ SQLC_IMAGE ?= sqlc/sqlc:1.31.1
 # renovate: datasource=docker depName=ghcr.io/yannh/kubeconform
 KUBECONFORM_IMAGE ?= ghcr.io/yannh/kubeconform:v0.8.0
 # renovate: datasource=docker depName=amazon/aws-cli
-AWS_CLI_IMAGE ?= amazon/aws-cli:2.44.6
+AWS_CLI_IMAGE ?= amazon/aws-cli:2.44.7
 # renovate: datasource=go depName=golang.org/x/vuln versioning=semver
 GOVULNCHECK_VERSION ?= v1.11.0
 # The tests' backing services run in their own compose project, on their own
