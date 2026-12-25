@@ -78,7 +78,7 @@ services:
         condition: service_healthy
 
   ministack:
-    image: ministackorg/ministack:1.6.3
+    image: ministackorg/ministack:1.6.4
     environment:
       SERVICES: ssm,secretsmanager
       MINISTACK_REGION: eu-west-1
@@ -87,7 +87,7 @@ services:
 
   # Fills the emulator with fake parameters and secrets.
   seed:
-    image: amazon/aws-cli:2.44.6
+    image: amazon/aws-cli:2.44.7
     entrypoint: ["/bin/sh", "/seed/seed.sh"]
     environment:
       AWS_ACCESS_KEY_ID: test
