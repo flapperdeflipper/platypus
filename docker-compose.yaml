@@ -43,7 +43,7 @@ x-platypus-env: &platypus-env
 
 services:
   postgres:
-    image: postgres:17-bookworm
+    image: postgres:19-bookworm
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
