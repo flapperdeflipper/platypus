@@ -3,7 +3,7 @@
 # Tool versions, used here and in CI (which calls these targets).
 # The '# renovate:' comments let Renovate update these (customManagers in renovate.json).
 # renovate: datasource=docker depName=sqlc/sqlc
-SQLC_IMAGE ?= sqlc/sqlc:1.31.1
+SQLC_IMAGE ?= sqlc/sqlc:1.32.0
 # renovate: datasource=docker depName=ghcr.io/yannh/kubeconform
 KUBECONFORM_IMAGE ?= ghcr.io/yannh/kubeconform:v0.8.0
 # renovate: datasource=docker depName=amazon/aws-cli
