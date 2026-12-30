@@ -43,7 +43,7 @@ x-platypus-env: &platypus-env
 
 services:
   postgres:
-    image: postgres:17-bookworm
+    image: postgres:19-bookworm
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -51,7 +51,7 @@ services:
     # The named volume keeps users, teams, policies and second factors across
     # restarts; `docker compose down` preserves it, only `down -v` wipes it.
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
       - ./database/migrations/bootstrap/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
     ports:
       - "127.0.0.1:55432:5432"
